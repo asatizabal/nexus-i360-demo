@@ -1,0 +1,95 @@
+<div class="dashboard">
+  <div class="page-title">
+    <h1>Dashboard Ejecutivo</h1>
+    <p>Resumen general de la plataforma NEXUS I360</p>
+  </div>
+
+  <main class="content">
+    @if (loading()) {
+      <div class="loading">Cargando dashboard...</div>
+    } @else if (data()) {
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Usuarios activos</span>
+          <span class="stat-value">{{ data().users_count }}</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Prestadores activos</span>
+          <span class="stat-value">{{ data().providers_count }}</span>
+        </div>
+        <div class="stat-card accent">
+          <span class="stat-label">Transacciones aprobadas</span>
+          <span class="stat-value">{{ data().transactions?.approved || 0 }}</span>
+          <span class="stat-sub">$ {{ data().transactions?.total_amount | number:'1.0-0' }} COP</span>
+        </div>
+        <div class="stat-card accent-red">
+          <span class="stat-label">Payouts aprobados</span>
+          <span class="stat-value">{{ data().payouts?.approved || 0 }}</span>
+          <span class="stat-sub">$ {{ data().payouts?.total_amount | number:'1.0-0' }} COP</span>
+        </div>
+      </div>
+
+      <div class="tables-grid">
+        <section class="table-section">
+          <h2>Últimas transacciones (Pay-in)</h2>
+          @if (data().recent_transactions?.length) {
+            <table>
+              <thead>
+                <tr>
+                  <th>Referencia</th>
+                  <th>Tipo</th>
+                  <th>Monto</th>
+                  <th>Estado</th>
+                  <th>Fecha</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (tx of data().recent_transactions; track tx.id) {
+                  <tr>
+                    <td>{{ tx.reference }}</td>
+                    <td>{{ tx.type }}</td>
+                    <td>$ {{ tx.amount | number:'1.0-0' }}</td>
+                    <td><span class="badge" [class]="'badge-' + tx.status">{{ tx.status }}</span></td>
+                    <td>{{ tx.created_at | date:'short' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          } @else {
+            <p class="empty">Sin transacciones recientes</p>
+          }
+        </section>
+
+        <section class="table-section">
+          <h2>Últimos payouts (Pay-out)</h2>
+          @if (data().recent_payouts?.length) {
+            <table>
+              <thead>
+                <tr>
+                  <th>Referencia</th>
+                  <th>Prestador</th>
+                  <th>Monto</th>
+                  <th>Estado</th>
+                  <th>Fecha</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (po of data().recent_payouts; track po.id) {
+                  <tr>
+                    <td>{{ po.reference }}</td>
+                    <td>{{ po.provider?.name }}</td>
+                    <td>$ {{ po.amount | number:'1.0-0' }}</td>
+                    <td><span class="badge" [class]="'badge-' + po.status">{{ po.status }}</span></td>
+                    <td>{{ po.created_at | date:'short' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          } @else {
+            <p class="empty">Sin payouts recientes</p>
+          }
+        </section>
+      </div>
+    }
+  </main>
+</div>

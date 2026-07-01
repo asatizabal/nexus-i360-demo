@@ -1,0 +1,118 @@
+.dashboard {
+  background: transparent;
+}
+
+.page-title {
+  margin-bottom: 1.5rem;
+  h1 { font-size: 1.5rem; color: #222; margin: 0 0 0.25rem; font-weight: 700; }
+  p { font-size: 0.875rem; color: #777; margin: 0; }
+}
+
+.content {
+  max-width: 1200px;
+}
+
+.loading {
+  text-align: center;
+  padding: 3rem;
+  color: #999;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  &.accent {
+    border-left: 4px solid #0093D1;
+  }
+  &.accent-red {
+    border-left: 4px solid #FF171F;
+  }
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: #777;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #222;
+}
+
+.stat-sub {
+  font-size: 0.875rem;
+  color: #0093D1;
+}
+
+.tables-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+  gap: 1.5rem;
+}
+
+.table-section {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+
+  h2 {
+    font-size: 1rem;
+    color: #333;
+    margin: 0 0 1rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+
+    th {
+      text-align: left;
+      padding: 0.5rem;
+      border-bottom: 2px solid #eee;
+      color: #777;
+      font-weight: 600;
+    }
+
+    td {
+      padding: 0.5rem;
+      border-bottom: 1px solid #f0f0f0;
+    }
+  }
+}
+
+.badge {
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  &.badge-approved { background: #e6f9ed; color: #1a8a4a; }
+  &.badge-pending { background: #fff8e6; color: #b38600; }
+  &.badge-declined { background: #ffe6e6; color: #cc0000; }
+  &.badge-expired { background: #f0f0f0; color: #666; }
+  &.badge-processing { background: #e6f0ff; color: #0066cc; }
+}
+
+.empty {
+  color: #999;
+  text-align: center;
+  padding: 2rem;
+}

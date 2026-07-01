@@ -1,0 +1,39 @@
+# Environment & secrets
+.env
+.env.*
+!backend/.env.example
+deploy/.env.production
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build outputs
+frontend/dist/
+frontend/.angular/
+
+# Laravel
+backend/storage/logs/*.log
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*.php
+backend/bootstrap/cache/*.php
+backend/database/*.sqlite
+storage/*.key
+
+# IDE / OS
+.DS_Store
+~$*
+.vscode/
+*.swp
+*.swo
+Thumbs.db
+
+# Documents (not code)
+*.docx
+*.pdf

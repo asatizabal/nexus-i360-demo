@@ -1,0 +1,38 @@
+<div class="app-layout" [class.sidebar-collapsed]="!sidebarOpen">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <img src="logo.png" alt="NEXUS I360" class="sidebar-logo" />
+      <button (click)="toggleSidebar()" class="toggle-btn">
+        <i class="fi fi-rr-menu-burger"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      @for (group of filteredGroups; track group.title) {
+        <div class="nav-group">
+          <span class="nav-group-title">{{ group.title }}</span>
+          @for (item of group.items; track item.route) {
+            <a [routerLink]="item.route" routerLinkActive="active" class="nav-item">
+              <i [class]="item.icon" class="nav-icon"></i>
+              <span class="nav-label">{{ item.label }}</span>
+            </a>
+          }
+        </div>
+      }
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-pill">
+        <span class="user-name">{{ auth.currentUser()?.name }}</span>
+        <small class="user-role">{{ auth.currentUser()?.roles?.[0] }}</small>
+      </div>
+      <button (click)="logout()" class="btn-logout">
+        <i class="fi fi-rr-sign-out-alt"></i>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <router-outlet />
+  </main>
+</div>
